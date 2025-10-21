@@ -1,8 +1,6 @@
 #include <iostream>
 #include <vector>
-#include <queue>
 #include <climits>
-
 using namespace std;
 
 const int N = 57;
@@ -10,35 +8,33 @@ vector<pair<int, int>> adj[N];
 
 void dijkstra(int source) {
     vector<int> distance(N, INT_MAX);
-    priority_queue<pair<int, int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
-
+    vector<bool> visited(N, false);
     distance[source] = 0;
-    pq.push(make_pair(0, source));
 
-    while (!pq.empty()) {
-        pair<int,int> current = pq.top();
-        pq.pop();
+    for (int i = 1; i <= 56; i++) {
+        int u = -1;
+        int minDist = INT_MAX;
+        for (int j = 1; j <= 56; j++) {
+            if (!visited[j] && distance[j] < minDist) {
+                minDist = distance[j];
+                u = j;
+            }
+        }
+        if (u == -1) break;
+        visited[u] = true;
 
-        int dist = current.first;
-        int u = current.second;
-
-        if (dist > distance[u]) continue;
-
-        for (int i = 0; i < adj[u].size(); i++) {
-            int v = adj[u][i].first;
-            int weight = adj[u][i].second;
-
-            if (distance[u] + weight < distance[v]) {
+        for (auto edge : adj[u]) {
+            int v = edge.first;
+            int weight = edge.second;
+            if (!visited[v] && distance[u] + weight < distance[v]) {
                 distance[v] = distance[u] + weight;
-                pq.push(make_pair(distance[v], v));
             }
         }
     }
 
     for (int i = 1; i <= 56; i++) {
         if (i == source) continue;
-        cout << "Shortest distance from Station " << source 
-             << " to Station " << i << " is ";
+        cout << "Shortest distance from Station " << source << " to Station " << i << " is ";
         if (distance[i] == INT_MAX) cout << "unreachable\n";
         else cout << distance[i] << "\n";
     }
@@ -61,8 +57,8 @@ int main() {
     for (int i = 0; i < numEdges; i++) {
         int u = edges[i][0];
         int v = edges[i][1];
-        adj[u].push_back(make_pair(v, 1));
-        adj[v].push_back(make_pair(u, 1));
+        adj[u].push_back({v, 1});
+        adj[v].push_back({u, 1});
     }
 
     int source;
@@ -75,6 +71,5 @@ int main() {
     }
 
     dijkstra(source);
-
     return 0;
 }
