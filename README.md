@@ -1,30 +1,163 @@
-# Metro-Map-Navigator
+# Metro Map Navigator using Dijkstra's Algorithm
 
-Dijkstras-Algorithm:
+## Introduction
 
-INTRODUCTION: 
-This project represents a real-time use case of Dijkstra's algorithm to efficiently find the shortest path from a given source Node to all other Nodes.  
+This project demonstrates a practical implementation of **Dijkstra's algorithm** to find the shortest path between metro stations in a transportation network.
 
-For real-time applications, we can consider using the HYDERABAD METRO map as a practical example to implement Dijkstra’s algorithm. The Hyderabad Metro network consists of multiple interconnected stations, making it an ideal case for finding the shortest and most efficient routes between locations. By representing the metro stations as nodes and the distances or travel times between them as weighted edges, Dijkstra’s algorithm can help commuters quickly determine the fastest path from one station to another.
+The project models a metro system where each station is represented as a **node** and the connection between stations is represented as an **edge**. The algorithm computes the shortest route from a selected source station to all other stations in the network.
 
-Algorithm Steps:
-1. Initialization
-   -Create an array distance[] to store the shortest distance from the source to each station. Initialize all distances to infinity (INT_MAX) except the source         station, which is 0.
-   -Create a priority queue pq to process stations in increasing order of distance.
-   -Push the source station into the priority queue with distance 0.
-2. Processing the Queue
-   -While the priority queue is not empty:
-   -Extract the station u with the smallest distance from the priority queue.
-   -For each neighbor v of u:
-      1.Calculate the potential distance through u as distance[u] + weight(u,v) (here, all edges have weight = 1).
-      2.If this new distance is smaller than the current distance[v], update distance[v] and push (distance[v], v) into the priority queue.
-3. Termination
-   -The algorithm finishes when the priority queue becomes empty.
-   -At this point, the array distance[] contains the shortest distance from the source station to all other stations. If distance[i] is still INT_MAX, station i is     unreachable from the source.
-4. Output
-   -Print the shortest distance from the source station to every other station.
-   -If a station is unreachable, display: unreachable.
+For demonstration purposes, the metro network is inspired by the structure of the **Hyderabad Metro Rail**, which consists of multiple interconnected stations across different lines. This makes it an ideal example for applying graph algorithms in real-world navigation systems.
 
-Time Complexity: O((V+E)logV)
+The program allows users to enter a source station and automatically computes the optimal routes to every other station along with the distance and travel path.
 
-Space Complexity: O(V+E)
+---
+
+## Project Features
+
+* Implementation of Dijkstra’s shortest path algorithm
+* Representation of metro stations as graph nodes
+* Connections between stations modeled as weighted edges
+* Route path reconstruction using parent tracking
+* Displays complete route between stations
+* Shows distance (number of stations) between stops
+
+---
+
+## Graph Representation
+
+The metro network is represented using an **adjacency list**.
+
+* Total Stations: **56**
+* Each station is connected to neighboring stations through edges
+* Each edge has a weight of **1**, representing one station hop
+
+Example representation:
+
+Station A → Station B (weight = 1)
+
+---
+
+## Algorithm Steps
+
+### 1. Initialization
+
+* Create a `distance[]` array to store the shortest distance from the source to each station.
+* Initialize all distances as **infinity (INT_MAX)**.
+* Set the distance of the **source station to 0**.
+* Maintain a `visited[]` array to track processed stations.
+* Use a `parent[]` array to reconstruct the shortest path.
+
+---
+
+### 2. Selecting the Minimum Distance Station
+
+* Repeatedly select the unvisited station with the **minimum distance value**.
+* Mark this station as **visited**.
+
+---
+
+### 3. Relaxation Step
+
+For each neighboring station:
+
+1. Calculate potential distance
+
+   ```
+   distance[u] + weight(u,v)
+   ```
+
+2. If this value is smaller than the current distance of the neighbor:
+
+   * Update the distance
+   * Store the parent station for path reconstruction
+
+---
+
+### 4. Path Reconstruction
+
+After computing shortest distances, the algorithm traces the route from the destination back to the source using the **parent array**, then reverses it to display the correct travel route.
+
+Example Output:
+
+```
+Shortest Distance from Station6 to Station10 :
+Station6 -> Station7 -> Station8 -> Station9 -> Station10 | Distance: 4
+```
+
+---
+
+## Program Workflow
+
+1. Build the metro graph using station connections.
+2. Ask the user to enter a **source station number**.
+3. Run **Dijkstra’s Algorithm** to compute shortest paths.
+4. Reconstruct and print routes to every station.
+5. Display the route along with distance.
+
+---
+
+## Example Output
+
+```
+Metro Navigation System
+Enter the source station (1 - 56): 6
+
+Shortest Distance from Station6 to Station7 :
+Station6 -> Station7 | Distance: 1
+
+Shortest Distance from Station6 to Station8 :
+Station6 -> Station7 -> Station8 | Distance: 2
+```
+
+---
+
+## Time Complexity
+
+```
+O(V²)
+```
+
+Where:
+
+* **V** = number of stations (vertices)
+
+The implementation uses a simple minimum selection loop instead of a priority queue.
+
+---
+
+## Space Complexity
+
+```
+O(V + E)
+```
+
+Where:
+
+* **V** = number of stations
+* **E** = number of connections between stations
+
+---
+
+## Technologies Used
+
+* **C++**
+* Graph data structures
+* Shortest path algorithms
+
+---
+
+## Future Improvements
+
+* Use a **priority queue** to improve efficiency
+* Add real station names from the Hyderabad Metro network
+* Implement graphical metro map visualization
+* Add multiple route suggestions (fastest / least stops)
+* Integrate crowd prediction for smart route selection
+
+---
+
+## Conclusion
+
+This project demonstrates how **graph algorithms** can be applied to real-world navigation problems. By modeling a metro network as a graph and applying **Dijkstra's algorithm**, commuters can quickly determine the shortest route between stations.
+
+The approach used in this project forms the foundation of route planning systems used in modern navigation platforms and smart transportation systems.
